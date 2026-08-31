@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Present vs Past Tense - ESL Activity</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 100%;
+            padding: 40px;
+            overflow-y: auto;
+            max-height: 95vh;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .instructions {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .activity-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .question-box {
+            background: #f8f9ff;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .question-box:hover {
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+            transform: translateX(5px);
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .option-btn {
+            padding: 12px 20px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            color: #333;
+        }
+
+        .option-btn:hover {
+            border-color: #667eea;
+            background: #f0f3ff;
+            transform: scale(1.05);
+        }
+
+        .option-btn.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .option-btn.correct {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            border-color: #38ef7d;
+            animation: bounce 0.5s;
+        }
+
+        .option-btn.incorrect {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e72 100%);
+            color: white;
+            border-color: #ff6b6b;
+            animation: shake 0.5s;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .explanation {
+            background: #fff3cd;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            color: #856404;
+            font-size: 0.95em;
+            border-left: 4px solid #ffc107;
+            display: none;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .score-box {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .score-box.show {
+            display: block;
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(245, 87, 108, 0.3);
+        }
+
+        .tense-label {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .present {
+            background: #c3e7ff;
+            color: #0066cc;
+        }
+
+        .past {
+            background: #ffe7c3;
+            color: #cc6600;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .options {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 Present vs Past Tense</h1>
+            <p class="subtitle">Master English verb tenses through interactive practice</p>
+        </header>
+
+        <div class="instructions">
+            📖 Read each sentence and choose whether it uses <strong>Present</strong> or <strong>Past</strong> tense. Get instant feedback!
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- Part 1: Identifying Tense -->
+        <div class="activity-section">
+            <div class="section-title">Part 1️⃣: Identify the Tense</div>
+            <div id="part1Container"></div>
+        </div>
+
+        <!-- Part 2: Verb Conversion -->
+        <div class="activity-section">
+            <div class="section-title">Part 2️⃣: Convert the Verb</div>
+            <div id="part2Container"></div>
+        </div>
+
+        <div class="score-box" id="scoreBox"></div>
+
+        <button class="reset-btn" onclick="resetActivity()">🔄 Start Over</button>
+    </div>
+
+    <script>
+        // Questions for Part 1: Identifying Tense
+        const part1Questions = [
+            {
+                question: "The cat sits on the mat.",
+                correct: "Present",
+                options: ["Present", "Past"],
+                explanation: "The verb 'sits' is in present tense. It describes an action happening now."
+            },
+            {
+                question: "She walked to the store yesterday.",
+                correct: "Past",
+                options: ["Present", "Past"],
+                explanation: "The verb 'walked' is in past tense. The word 'yesterday' also indicates past time."
+            },
+            {
+                question: "They are playing soccer right now.",
+                correct: "Present",
+                options: ["Present", "Past"],
+                explanation: "The verb 'are playing' is in present continuous tense (present tense). It describes an action happening now."
+            },
+            {
+                question: "I watched a movie last night.",
+                correct: "Past",
+                options: ["Present", "Past"],
+                explanation: "The verb 'watched' is in past tense. The phrase 'last night' shows this happened in the past."
+            },
+            {
+                question: "We eat breakfast every morning.",
+                correct: "Present",
+                options: ["Present", "Past"],
+                explanation: "The verb 'eat' is in simple present tense. It describes a regular, habitual action."
+            }
+        ];
+
+        // Questions for Part 2: Convert the Verb
+        const part2Questions = [
+            {
+                question: "Convert to PAST: She walks to school.",
+                correct: "She walked to school.",
+                options: ["She walked to school.", "She walking to school.", "She walks to school."],
+                explanation: "To change from present to past simple, we add '-ed' to regular verbs. 'walks' → 'walked'"
+            },
+            {
+                question: "Convert to PRESENT: They bought a new car.",
+                correct: "They buy a new car.",
+                options: ["They buy a new car.", "They buying a car.", "They bought a car."],
+                explanation: "To change from past to present simple, we remove '-ed' and use the base form. 'bought' → 'buy'"
+            },
+            {
+                question: "Convert to PAST: He eats pizza.",
+                correct: "He ate pizza.",
+                options: ["He eated pizza.", "He ate pizza.", "He ated pizza."],
+                explanation: "'Eat' is an irregular verb. The past tense is 'ate', not 'eated'."
+            },
+            {
+                question: "Convert to PRESENT: I ran in the park.",
+                correct: "I run in the park.",
+                options: ["I run in the park.", "I runs in the park.", "I ran in the park."],
+                explanation: "'Run' is an irregular verb. Present tense is 'run'. 'Runs' is only for third person (he/she/it)."
+            },
+            {
+                question: "Convert to PAST: You go to the gym.",
+                correct: "You went to the gym.",
+                options: ["You goed to the gym.", "You go to the gym.", "You went to the gym."],
+                explanation: "'Go' is an irregular verb. The past tense is 'went', not 'goed'."
+            }
+        ];
+
+        let currentPart = 1;
+        let answeredQuestions = 0;
+        let correctAnswers = 0;
+        let part1Answers = [];
+        let part2Answers = [];
+
+        function initializeActivity() {
+            renderPart1();
+            renderPart2();
+            updateProgress();
+        }
+
+        function renderPart1() {
+            const container = document.getElementById('part1Container');
+            container.innerHTML = '';
+
+            part1Questions.forEach((q, index) => {
+                const questionBox = document.createElement('div');
+                questionBox.className = 'question-box';
+                questionBox.innerHTML = `
+                    <div class="question-text">
+                        <span class="tense-label">Question ${index + 1}</span>
+                        "${q.question}"
+                    </div>
+                    <div class="options">
+                        ${q.options.map(option => `
+                            <button class="option-btn" onclick="handleAnswer(1, ${index}, '${option}')">
+                                ${option}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="feedback" id="feedback-1-${index}"></div>
+                    <div class="explanation" id="explanation-1-${index}">${q.explanation}</div>
+                `;
+                container.appendChild(questionBox);
+            });
+        }
+
+        function renderPart2() {
+            const container = document.getElementById('part2Container');
+            container.innerHTML = '';
+
+            part2Questions.forEach((q, index) => {
+                const questionBox = document.createElement('div');
+                questionBox.className = 'question-box';
+                questionBox.innerHTML = `
+                    <div class="question-text">
+                        <span class="tense-label">Question ${index + 1}</span>
+                        ${q.question}
+                    </div>
+                    <div class="options">
+                        ${q.options.map(option => `
+                            <button class="option-btn" onclick="handleAnswer(2, ${index}, '${option}')">
+                                ${option}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="feedback" id="feedback-2-${index}"></div>
+                    <div class="explanation" id="explanation-2-${index}">${q.explanation}</div>
+                `;
+                container.appendChild(questionBox);
+            });
+        }
+
+        function handleAnswer(part, questionIndex, answer) {
+            const questions = part === 1 ? part1Questions : part2Questions;
+            const question = questions[questionIndex];
+            const isCorrect = answer === question.correct;
+            const feedbackId = `feedback-${part}-${questionIndex}`;
+            const explanationId = `explanation-${part}-${questionIndex}`;
+            const feedbackElement = document.getElementById(feedbackId);
+            const explanationElement = document.getElementById(explanationId);
+            const buttons = document.querySelectorAll(`#feedback-${part}-${questionIndex}`).parentElement?.querySelectorAll('.option-btn') || 
+                           document.querySelectorAll(`.option-btn`);
+
+            // Get all buttons for this question
+            const questionBox = feedbackElement.parentElement;
+            const allButtons = questionBox.querySelectorAll('.option-btn');
+
+            // Disable all buttons
+            allButtons.forEach(btn => btn.disabled = true);
+
+            if (isCorrect) {
+                feedbackElement.textContent = '✅ Correct! Great job!';
+                feedbackElement.className = 'feedback show correct';
+                explanationElement.classList.add('show');
+                correctAnswers++;
+
+                // Highlight correct answer
+                allButtons.forEach(btn => {
+                    if (btn.textContent.trim() === answer) {
+                        btn.classList.add('correct');
+                    }
+                });
+            } else {
+                feedbackElement.textContent = `❌ Incorrect. The correct answer is: ${question.correct}`;
+                feedbackElement.className = 'feedback show incorrect';
+                explanationElement.classList.add('show');
+
+                // Highlight incorrect and correct answers
+                allButtons.forEach(btn => {
+                    if (btn.textContent.trim() === answer) {
+                        btn.classList.add('incorrect');
+                    }
+                    if (btn.textContent.trim() === question.correct) {
+                        btn.classList.add('correct');
+                    }
+                });
+            }
+
+            answeredQuestions++;
+            updateProgress();
+
+            if (answeredQuestions === part1Questions.length + part2Questions.length) {
+                showFinalScore();
+            }
+        }
+
+        function updateProgress() {
+            const totalQuestions = part1Questions.length + part2Questions.length;
+            const progressPercentage = (answeredQuestions / totalQuestions) * 100;
+            document.getElementById('progressFill').style.width = progressPercentage + '%';
+        }
+
+        function showFinalScore() {
+            const totalQuestions = part1Questions.length + part2Questions.length;
+            const percentage = Math.round((correctAnswers / totalQuestions) * 100);
+            let message = '';
+
+            if (percentage === 100) {
+                message = `🏆 Perfect Score! 🏆<br>You got all ${correctAnswers}/${totalQuestions} correct!<br>You're a tense master!`;
+            } else if (percentage >= 80) {
+                message = `🎉 Excellent Work! 🎉<br>You got ${correctAnswers}/${totalQuestions} correct (${percentage}%)<br>Keep practicing!`;
+            } else if (percentage >= 60) {
+                message = `👍 Good Job! 👍<br>You got ${correctAnswers}/${totalQuestions} correct (${percentage}%)<br>Review and try again!`;
+            } else {
+                message = `📚 Keep Practicing! 📚<br>You got ${correctAnswers}/${totalQuestions} correct (${percentage}%)<br>Try the activity again!`;
+            }
+
+            const scoreBox = document.getElementById('scoreBox');
+            scoreBox.innerHTML = message;
+            scoreBox.classList.add('show');
+        }
+
+        function resetActivity() {
+            answeredQuestions = 0;
+            correctAnswers = 0;
+            part1Answers = [];
+            part2Answers = [];
+
+            document.getElementById('scoreBox').classList.remove('show');
+            document.getElementById('progressFill').style.width = '0%';
+
+            renderPart1();
+            renderPart2();
+
+            window.scrollTo(0, 0);
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', initializeActivity);
+    </script>
+</body>
+</html>
